@@ -8,16 +8,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="IglooCommands">
 <meta property="og:description" content="One command creations for Minecraft Java Edition. Click a creation and copy its command.">
-<meta property="og:image" content="assets/hero.jpg">
+<meta property="og:image" content="assets/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Cpath d='M10 48 A22 22 0 0 1 54 48 Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 48 V41 A7 7 0 0 1 39 41 V48' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --black:#0a0a0a; --black-2:#111111; --white:#ffffff;
-    --grey:#8a8a8a; --grey-dim:#4a4a4a; --line:rgba(255,255,255,0.14);
-    --glow:0 0 18px rgba(255,255,255,0.55), 0 0 40px rgba(255,255,255,0.15);
+    --black:#0a0a0a; --black-2:#120a0a; --white:#ffffff; --red:#e3202e; --red-dark:#8f0f18;
+    --grey:#8a8a8a; --grey-dim:#4a4a4a; --line:rgba(227,32,46,0.35);
+    --glow:0 0 18px rgba(227,32,46,0.65), 0 0 40px rgba(227,32,46,0.25);
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
@@ -42,18 +42,18 @@
     text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px;
     transition:opacity .2s ease, text-shadow .2s ease;
   }
-  .nav-link:hover{ opacity:0.7; text-shadow:0 0 14px rgba(255,255,255,0.6); }
+  .nav-link:hover{ color:var(--red); text-shadow:0 0 14px rgba(227,32,46,0.7); }
   .logo-mark{ position:absolute; right:clamp(16px,4vw,40px); top:50%; transform:translateY(-50%); width:46px; height:46px; }
-  .logo-mark svg{ width:100%; height:100%; filter:drop-shadow(0 0 6px rgba(255,255,255,0.35)); transition:filter .3s ease, transform .4s ease; }
-  .logo-mark:hover svg{ filter:drop-shadow(0 0 16px rgba(255,255,255,0.75)); transform:rotate(-6deg); }
+  .logo-mark svg{ width:100%; height:100%; filter:drop-shadow(0 0 6px rgba(227,32,46,0.6)); transition:filter .3s ease, transform .4s ease; }
+  .logo-mark:hover svg{ filter:drop-shadow(0 0 16px rgba(227,32,46,0.95)); transform:rotate(-6deg); }
 
   /* ---------- HERO ---------- */
-  .hero{ position:relative; width:100%; height:min(72vh,640px); min-height:380px; overflow:hidden; }
-  .hero img{ width:100%; height:100%; object-fit:cover; object-position:center 40%; filter:grayscale(15%) contrast(1.05); transform:scale(1.03); }
+  .hero{ position:relative; width:100%; height:clamp(380px,40vw,800px); overflow:hidden; }
+  .hero img{ width:100%; height:100%; object-fit:cover; object-position:center center; }
   .hero::after{ content:''; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0) 60%, rgba(10,10,10,0.92) 100%); }
   .hero-caption{ position:absolute; left:clamp(20px,5vw,56px); bottom:36px; z-index:2; max-width:680px; }
-  .hero-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600;
+  .hero-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:14px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; color:var(--white);
     margin-bottom:14px; display:block; text-shadow:0 2px 12px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.6); }
   .hero-caption h1{ font-family:'Archivo Black',sans-serif; font-size:clamp(30px,5.6vw,62px); line-height:1.02; text-transform:uppercase; letter-spacing:-0.01em; }
   .hero-sub{ font-size:clamp(14px,2vw,22px); display:inline-block; margin-top:8px; letter-spacing:0.04em; }
@@ -61,8 +61,9 @@
   /* ---------- SECTIONS ---------- */
   section{ padding:100px clamp(20px,6vw,64px); position:relative; scroll-margin-top:96px; }
   .section-head{ display:flex; align-items:baseline; gap:18px; margin-bottom:56px; }
-  .section-index{ font-family:'JetBrains Mono',monospace; color:var(--grey-dim); font-size:14px; }
+  .section-index{ font-family:'JetBrains Mono',monospace; color:var(--red); font-size:14px; }
   .section-title{ font-family:'Archivo Black',sans-serif; font-size:clamp(26px,3.4vw,42px); text-transform:uppercase; letter-spacing:-0.01em; }
+  .section-head{ border-bottom:2px solid var(--red); padding-bottom:18px; }
   .section-sub{ font-size:15px; color:var(--grey); max-width:560px; margin-top:10px; font-weight:500; line-height:1.6; }
 
   /* ---------- ABOUT ---------- */
@@ -72,7 +73,7 @@
   .about-subhead{ font-family:'Archivo Black',sans-serif; font-size:clamp(18px,2.2vw,24px); text-transform:uppercase; margin-bottom:20px; }
   .steps{ list-style:none; counter-reset:s; display:grid; gap:14px; margin-bottom:8px; }
   .steps li{ counter-increment:s; display:flex; gap:18px; align-items:baseline; font-size:16px; line-height:1.7; color:var(--grey); }
-  .steps li::before{ content:counter(s,decimal-leading-zero); font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--white); min-width:24px; }
+  .steps li::before{ content:counter(s,decimal-leading-zero); font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--red); min-width:24px; }
   code{ font-family:'JetBrains Mono',monospace; font-size:0.9em; color:var(--white); background:rgba(255,255,255,0.07); border:1px solid var(--line); padding:1px 7px; }
 
   /* ---------- COMMANDS GRID ---------- */
@@ -102,15 +103,15 @@
   .support .section-head{ justify-content:center; }
   .support .section-sub{ margin-left:auto; margin-right:auto; font-size:17px; }
   .igloo-hero{ width:min(220px,40vw); margin:0 auto 56px; }
-  .igloo-hero svg{ width:100%; height:auto; filter:drop-shadow(0 0 26px rgba(255,255,255,0.28)); animation:float 6s ease-in-out infinite; }
+  .igloo-hero svg{ width:100%; height:auto; filter:drop-shadow(0 0 26px rgba(227,32,46,0.45)); animation:float 6s ease-in-out infinite; }
   @keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
   .support-row{ display:flex; justify-content:center; gap:clamp(32px,5vw,56px); flex-wrap:wrap; margin-top:64px; }
   .support-btn{ display:flex; align-items:center; justify-content:center; gap:18px; min-width:260px; padding:28px 34px;
     border:1px solid var(--line); background:rgba(255,255,255,0.02); transition:all .25s ease;
     font-family:'Archivo Black',sans-serif; font-size:19px; text-transform:uppercase; letter-spacing:0.02em; }
   .support-btn svg{ width:36px; height:36px; filter:drop-shadow(0 0 8px rgba(255,255,255,0.3)); }
-  .support-btn:hover{ background:var(--white); color:var(--black); box-shadow:var(--glow); transform:translateY(-3px); }
-  .support-btn:hover svg rect{ fill:var(--black); } .support-btn:hover svg path{ fill:var(--white); }
+  .support-btn:hover{ background:var(--red); color:var(--white); box-shadow:var(--glow); transform:translateY(-3px); }
+  .support-btn:hover svg rect{ fill:var(--white); } .support-btn:hover svg path{ fill:var(--red); }
   .channel-handle{ display:block; margin-top:22px; font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.14em; color:var(--grey); }
 
   /* ---------- FOOTER ---------- */
@@ -127,7 +128,7 @@
   .modal-img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   .modal-close{ position:absolute; top:12px; right:12px; width:42px; height:42px; display:flex; align-items:center; justify-content:center;
     background:rgba(0,0,0,0.7); border:1px solid var(--line); font-size:22px; line-height:1; transition:all .2s ease; z-index:2; }
-  .modal-close:hover{ background:var(--white); color:var(--black); }
+  .modal-close:hover{ background:var(--red); color:var(--white); }
   .modal-body{ padding:clamp(24px,4vw,44px); }
   .modal-num{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--grey-dim); }
   .modal-title{ font-family:'Archivo Black',sans-serif; font-size:clamp(26px,4vw,40px); text-transform:uppercase; letter-spacing:-0.01em; margin:6px 0 20px; line-height:1.05; }
@@ -138,19 +139,19 @@
     border:1px solid var(--line); background:rgba(255,255,255,0.03); transition:all .2s ease;
     font-family:'Archivo Black',sans-serif; font-size:16px; text-transform:uppercase; letter-spacing:0.02em; }
   .copy-btn svg{ width:20px; height:20px; flex:none; }
-  .copy-btn:hover{ background:var(--white); color:var(--black); box-shadow:var(--glow); }
-  .copy-btn.done{ background:var(--white); color:var(--black); }
+  .copy-btn:hover{ background:var(--red); color:var(--white); box-shadow:var(--glow); }
+  .copy-btn.done{ background:var(--red); color:var(--white); }
   .copy-btn[disabled]{ opacity:0.5; cursor:wait; }
   .copy-info{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--grey-dim); min-height:18px; margin-bottom:30px; }
   .copy-info a{ text-decoration:underline; text-underline-offset:3px; color:var(--grey); }
   .stop-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:30px; }
   .stop-row code{ padding:10px 14px; font-size:13px; word-break:break-all; }
   .mini-btn{ padding:10px 16px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; transition:all .2s ease; }
-  .mini-btn:hover, .mini-btn.done{ background:var(--white); color:var(--black); }
+  .mini-btn:hover, .mini-btn.done{ background:var(--red); color:var(--white); border-color:var(--red); }
   .video-btn{ display:inline-flex; align-items:center; gap:12px; padding:14px 20px; border:1px solid var(--line); font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:14px; transition:all .2s ease; }
   .video-btn svg{ width:26px; height:26px; }
-  .video-btn:hover{ background:var(--white); color:var(--black); }
-  .video-btn:hover svg rect{ fill:var(--black); } .video-btn:hover svg path{ fill:var(--white); }
+  .video-btn:hover{ background:var(--red); color:var(--white); }
+  .video-btn:hover svg rect{ fill:var(--white); } .video-btn:hover svg path{ fill:var(--red); }
 
   @media(max-width:640px){
     nav{ gap:20px; padding:22px 16px; flex-wrap:wrap; }
@@ -175,7 +176,7 @@
 </nav>
 
 <div class="hero" id="top">
-  <img src="assets/hero.jpg" alt="A fighter jet made with one command, flying over a Minecraft world">
+  <img src="assets/banner.jpg" alt="A fighter jet, Herobrine and a Seedling, all made with one command">
   <div class="hero-caption">
     <span class="hero-eyebrow">// One command creations for Minecraft Java Edition</span>
     <h1>IglooCommands<br><span class="hero-sub">Paste one command. Get a whole creation.</span></h1>
@@ -188,7 +189,7 @@
     <h2 class="section-title">About</h2>
   </div>
   <div class="about-body">
-    <p>Every creation here is a single command. Paste it into one command block, and it builds everything it needs by itself: vehicles, items, mobs, weather and minigames. No mods, no datapacks, no downloads.</p>
+    <p>Hey, I'm IglooCommands! Everything on here is just one command. Paste it into a command block and it builds the whole thing by itself, like jets, parachutes, mobs, snowstorms and minigames. No mods, no datapacks, no downloads.</p>
     <h3 class="about-subhead">How to use a command</h3>
     <ol class="steps">
       <li><span>Open a world with cheats on, in Creative mode.</span></li>
@@ -219,7 +220,6 @@
       <path d="M12 38 H25 M39 38 H52 M23 28 H41 M32 28 V34 M18 38 V50 M46 38 V50 M25 28 V38 M39 28 V38" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
     </svg>
   </div>
-  <p class="section-sub">Watch every creation being made and see how they work. New one command creations come out on the channel.</p>
   <div class="support-row">
     <a class="support-btn" href="https://www.youtube.com/@IglooCommands?sub_confirmation=1" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none"><rect x="1.5" y="4.5" width="21" height="15" rx="4" fill="white"/><path d="M10 8.5L16 12L10 15.5V8.5Z" fill="black"/></svg>
