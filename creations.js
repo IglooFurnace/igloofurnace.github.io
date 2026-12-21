@@ -18,9 +18,9 @@
 window.CREATIONS = [
   {
     "id": "fighter-jet",
-    "title": "Fighter Jet",
+    "title": "F-22 Fighter Jet",
     "show": true,
-    "thumbnail": "thumbnails/fighter-jet-2.jpg",
+    "thumbnail": "thumbnails/fighter-jet-3.jpg",
     "description": "A fighter jet you can actually fly! Right click it to get in. Hold W to speed up, S to slow down, and it flies wherever you look. Press space to shoot. Keep shooting another jet and it blows up. A friend can ride in the back seat. Sneak to get out. Crash or land too hard and it explodes.",
     "stop": "/kill @e[tag=jet]",
     "video": "",
