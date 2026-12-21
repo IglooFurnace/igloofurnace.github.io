@@ -29,4 +29,4 @@ Paste the video link into that creation's `"video":` line, for example `"video":
 
 ## Big picture at the top
 
-Replace `assets/hero.jpg` with any wide picture.
+Replace `assets/banner.jpg` with any wide picture (2000 x 800 works best).
