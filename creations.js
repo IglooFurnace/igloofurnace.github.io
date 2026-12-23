@@ -21,7 +21,7 @@ window.CREATIONS = [
     "title": "Null Strike",
     "show": true,
     "thumbnail": "thumbnails/null-strike.jpg",
-    "description": "A menu pops up. Pick how many Nulls and portals you want, and tick the box if they should attack you too. Hit Get Rod, cast it and pull it back. Nether portals open where you pointed and the Nulls walk out in netherite armor and attack every player. One of them is the commander, _________. When one dies chat says it left the game. Type /trigger nullrod to open the menu again. If it says you can't trigger the objective yet, wait a minute or 2 and try again.",
+    "description": "A menu pops up. Pick how many Nulls and portals you want, and tick the box if they should attack you too. Hit Get Rod, cast it and pull it back. Nether portals open where you pointed and the Nulls walk out in netherite armor and attack every player. When one dies chat says it left the game. Type /trigger nullrod to open the menu again. If it says you can't trigger the objective yet, wait a minute or 2 and try again.",
     "stop": "/kill @e[tag=Null]",
     "video": "",
     "versions": [
