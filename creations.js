@@ -17,6 +17,25 @@
 // ============================================================
 window.CREATIONS = [
   {
+    "id": "color-vanish",
+    "title": "Color Vanish",
+    "show": true,
+    "thumbnail": "thumbnails/color-vanish.jpg",
+    "description": "Every 1½ minutes a color spins and gets picked, like Green or Red. 10 seconds later the area around you vanishes into the void, except blocks that are that color. If it's Green, grass, leaves and green wool stay. Find the right color and stand on it! There are 21 colors and almost every block has one. You can't spam blocks or run away to stay safe anymore. Everything comes back 10 seconds later.",
+    "stop": "/setblock 9200 -60 0 air",
+    "video": "",
+    "versions": [
+      {
+        "label": "Java 1.21.11",
+        "file": "commands/color-vanish_1.21.11.txt"
+      },
+      {
+        "label": "Java 26.3+",
+        "file": "commands/color-vanish_26.3.txt"
+      }
+    ]
+  },
+  {
     "id": "null-strike",
     "title": "Null Strike",
     "show": true,
