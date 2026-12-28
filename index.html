@@ -131,6 +131,7 @@
   .modal-close:hover{ background:var(--red); color:var(--white); }
   .modal-body{ padding:clamp(24px,4vw,44px); }
   .modal-num{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--grey-dim); }
+  .modal-by{ font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:.65; margin:-12px 0 20px; }
   .modal-title{ font-family:'Archivo Black',sans-serif; font-size:clamp(26px,4vw,40px); text-transform:uppercase; letter-spacing:-0.01em; margin:6px 0 20px; line-height:1.05; }
   .modal-desc{ font-size:16px; line-height:1.8; color:var(--grey); margin-bottom:34px; }
   .label{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--grey); margin-bottom:14px; display:block; }
@@ -241,6 +242,7 @@
     <div class="modal-body">
       <span class="modal-num" id="m-num"></span>
       <h2 class="modal-title" id="m-title"></h2>
+      <p class="modal-by">By Igloo Commands</p>
       <p class="modal-desc" id="m-desc"></p>
       <span class="label">Copy the command</span>
       <div class="copy-row" id="m-copy"></div>
