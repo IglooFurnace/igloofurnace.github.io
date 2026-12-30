@@ -17,6 +17,25 @@
 // ============================================================
 window.CREATIONS = [
   {
+    "id": "sharks",
+    "title": "Sharks",
+    "show": true,
+    "thumbnail": "thumbnails/sharks.jpg",
+    "description": "Sharks show up in the ocean every now and then, and you get a Shark spawn egg too. Type /trigger shark to get another one. If you're in the water a shark circles you a few times, then charges in and bites. Sometimes it grabs you and drags you under, so hit it to make it let go. It's as fast as a boat and still comes after you if you're in one, but it won't break your boat. At the top of the water only its fin and tail stick out. Creative players get left alone.",
+    "stop": "/kill @e[tag=Sh]",
+    "video": "",
+    "versions": [
+      {
+        "label": "Java 1.21.11",
+        "file": "commands/sharks_1.21.11.txt"
+      },
+      {
+        "label": "Java 26.3+",
+        "file": "commands/sharks_26.3.txt"
+      }
+    ]
+  },
+  {
     "id": "color-vanish",
     "title": "Color Vanish",
     "show": true,
