@@ -17,6 +17,25 @@
 // ============================================================
 window.CREATIONS = [
   {
+    "id": "b2",
+    "title": "B-2 Bomber",
+    "show": true,
+    "thumbnail": "thumbnails/b2.jpg",
+    "description": "A B-2 stealth bomber you can fly! Right click it to get in. Hold W to speed up and S to slow down, and it flies wherever you look. Sneak to get out. You get TNT and a Nuke in your hotbar. Hold one and right click to drop it. TNT blows up when it hits the ground. The Nuke leaves a trail of fire, then makes a huge crater and a mushroom cloud, and it takes 5 seconds to reload.",
+    "stop": "/kill @e[tag=Bet]",
+    "video": "",
+    "versions": [
+      {
+        "label": "Java 1.21.11",
+        "file": "commands/b2_1.21.11.txt"
+      },
+      {
+        "label": "Java 26.3+",
+        "file": "commands/b2_26.3.txt"
+      }
+    ]
+  },
+  {
     "id": "sharks",
     "title": "Sharks",
     "show": true,
