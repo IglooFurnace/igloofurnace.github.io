@@ -183,6 +183,9 @@
   .modal-by{ font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; opacity:.65; margin:-12px 0 20px; }
   .modal-title{ font-family:'Archivo Black',sans-serif; font-size:clamp(26px,4vw,40px); text-transform:uppercase; letter-spacing:-0.01em; margin:6px 0 20px; line-height:1.05; }
   .modal-desc{ font-size:16px; line-height:1.8; color:var(--grey); margin-bottom:34px; }
+  .modal-controls{ list-style:none; display:grid; gap:10px; margin-bottom:34px; }
+  .modal-controls li{ position:relative; padding-left:22px; font-size:16px; line-height:1.5; color:var(--grey); }
+  .modal-controls li::before{ content:''; position:absolute; left:0; top:.5em; width:8px; height:8px; background:var(--red); }
   .label{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--grey); margin-bottom:14px; display:block; }
   .copy-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
   .copy-btn{ flex:1 1 240px; display:flex; align-items:center; justify-content:center; gap:12px; padding:20px 18px;
@@ -346,6 +349,7 @@
       <h2 class="modal-title" id="m-title"></h2>
       <p class="modal-by">By Igloo Commands</p>
       <p class="modal-desc" id="m-desc"></p>
+      <div id="m-controls-wrap"><span class="label">Controls</span><ul class="modal-controls" id="m-controls"></ul></div>
       <span class="label">Copy the command</span>
       <div class="copy-row" id="m-copy"></div>
       <div class="copy-info" id="m-info"></div>
@@ -363,7 +367,7 @@
   </div>
 </div>
 
-<script src="creations.js?v=11"></script>
+<script src="creations.js?v=12"></script>
 <script>
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
@@ -415,6 +419,9 @@
     document.getElementById('m-num').textContent = pad(i + 1) + ' / ' + pad(list.length);
     document.getElementById('m-title').textContent = c.title;
     document.getElementById('m-desc').textContent = c.description;
+    const ctl = document.getElementById('m-controls'); ctl.replaceChildren();
+    (c.controls || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ctl.append(li); });
+    document.getElementById('m-controls-wrap').style.display = (c.controls && c.controls.length) ? '' : 'none';
     const info = document.getElementById('m-info'); info.innerHTML = '';
     const row = document.getElementById('m-copy'); row.innerHTML = '';
     c.versions.forEach(v => {
