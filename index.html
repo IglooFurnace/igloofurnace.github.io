@@ -27,6 +27,47 @@
   a{ color:inherit; text-decoration:none; }
   button{ font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
 
+
+  /* ---------- VIDEO IDEAS ---------- */
+  .ideas{ border-top:1px solid var(--line); padding-top:120px; }
+  .ideas-wrap{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(28px,4vw,56px); align-items:start; }
+  .ideas-rules{ border:1px solid var(--line); background:var(--black-2); padding:26px 26px 22px; }
+  .ideas-rules ul{ list-style:none; display:grid; gap:12px; margin-bottom:26px; }
+  .ideas-rules li{ position:relative; padding-left:22px; color:var(--grey); font-size:15px; line-height:1.55; }
+  .ideas-rules li::before{ content:''; position:absolute; left:0; top:.55em; width:8px; height:8px; background:var(--red); }
+  .ideas-rules strong{ color:var(--white); font-weight:600; }
+  .idea-form textarea{ width:100%; min-height:96px; resize:vertical; padding:14px 16px; background:var(--black); color:var(--white); border:1px solid var(--line);
+    font:500 16px/1.5 'Inter',sans-serif; outline:none; }
+  .idea-form textarea:focus{ border-color:var(--red); box-shadow:var(--glow); }
+  .idea-form-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+  .idea-count{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--grey-dim); }
+  .idea-count.full{ color:var(--red); }
+  .idea-btn{ padding:13px 22px; background:var(--red); color:var(--white); font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase; transition:all .2s ease; }
+  .idea-btn:hover{ box-shadow:var(--glow); transform:translateY(-2px); }
+  .idea-btn:disabled{ opacity:.5; transform:none; box-shadow:none; cursor:default; }
+  .idea-msg{ min-height:22px; margin-top:12px; font-size:14px; color:var(--grey); }
+  .idea-msg.bad{ color:#ff6b75; } .idea-msg.good{ color:#7ee08a; }
+  .idea-list{ list-style:none; display:grid; gap:10px; }
+  .idea{ display:flex; align-items:center; gap:16px; padding:16px 18px; border:1px solid var(--line); background:var(--black-2); transition:border-color .3s ease, box-shadow .3s ease; }
+  .idea.flash{ border-color:var(--red); box-shadow:var(--glow); }
+  .idea-rank{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--red); min-width:26px; }
+  .idea-text{ flex:1; font-size:16px; line-height:1.5; overflow-wrap:anywhere; }
+  .like-btn{ display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--grey); transition:all .2s ease; flex-shrink:0; }
+  .like-btn svg{ width:18px; height:18px; }
+  .like-btn:hover{ border-color:var(--red); color:var(--white); }
+  .like-btn.on{ background:var(--red); border-color:var(--red); color:var(--white); }
+  .like-btn.on svg path{ fill:var(--white); }
+  .idea-del{ color:var(--grey-dim); font-size:20px; padding:0 4px; } .idea-del:hover{ color:var(--red); }
+  .idea-empty{ color:var(--grey); font-size:15px; padding:18px 0; }
+  .browse-btn{ margin-top:18px; width:100%; padding:15px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.12em; text-transform:uppercase; transition:all .2s ease; }
+  .browse-btn:hover{ background:var(--red); border-color:var(--red); }
+  .ideas-tools{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  .ideas-tools input{ flex:1; min-width:180px; padding:11px 14px; background:var(--black); color:var(--white); border:1px solid var(--line); font:500 15px 'Inter',sans-serif; outline:none; }
+  .ideas-tools input:focus{ border-color:var(--red); }
+  .sort-btn{ padding:10px 16px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); }
+  .sort-btn.on{ background:var(--red); border-color:var(--red); color:var(--white); }
+  @media(max-width:900px){ .ideas-wrap{ grid-template-columns:1fr; } }
+
   /* ---------- NAV ---------- */
   nav{
     position:sticky; top:0; z-index:100;
@@ -173,6 +214,7 @@
 <nav id="nav">
   <a class="nav-link" href="#about">About</a>
   <a class="nav-link" href="#commands">Commands</a>
+  <a class="nav-link" href="#ideas">Ideas</a>
   <a class="nav-link" href="#youtube">YouTube</a>
   <a class="logo-mark" href="#top" aria-label="Back to top">
     <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -216,9 +258,56 @@
   <div class="projects-grid" id="grid"></div>
 </section>
 
-<section class="support" id="youtube">
+<section class="ideas" id="ideas">
   <div class="section-head">
     <span class="section-index">03</span>
+    <div>
+      <h2 class="section-title">Video Ideas</h2>
+      <p class="section-sub">Got an idea for a video? Add it here and like the ideas you want to see most. The best ones are at the top.</p>
+    </div>
+  </div>
+  <div class="ideas-wrap">
+    <div class="ideas-rules">
+      <ul>
+        <li><strong>Don&rsquo;t repeat or copy ideas.</strong> Look through the list first. If someone already said it, like theirs instead.</li>
+        <li><strong>One idea at a time,</strong> short and clear.</li>
+        <li><strong>Keep it friendly.</strong> No bad words, no mean stuff and no links.</li>
+        <li><strong>Don&rsquo;t share personal info</strong> like your name, age, school or where you live.</li>
+        <li>You can add <strong>3 ideas a day.</strong></li>
+      </ul>
+      <form class="idea-form" id="idea-form" autocomplete="off">
+        <label class="label" for="idea-text">Your idea</label>
+        <textarea id="idea-text" maxlength="140" placeholder="Make a rideable dragon that breathes fire"></textarea>
+        <div class="idea-form-row"><span class="idea-count" id="idea-count">0 / 140</span><button class="idea-btn" id="idea-send" type="submit">Add idea</button></div>
+        <p class="idea-msg" id="idea-msg" aria-live="polite"></p>
+      </form>
+    </div>
+    <div>
+      <span class="label">Top ideas</span>
+      <ol class="idea-list" id="idea-top"><li class="idea-empty">Loading ideas&hellip;</li></ol>
+      <button class="browse-btn" id="idea-browse" type="button">Browse all ideas</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="ideas-modal" role="dialog" aria-modal="true" aria-labelledby="ideas-m-title">
+  <div class="modal-box">
+    <button class="modal-close" id="ideas-close" aria-label="Close">&times;</button>
+    <div class="modal-body">
+      <h2 class="modal-title" id="ideas-m-title">All video ideas</h2>
+      <div class="ideas-tools">
+        <input id="ideas-search" type="search" placeholder="Search ideas" aria-label="Search ideas">
+        <button class="sort-btn on" data-sort="top" type="button">Top</button>
+        <button class="sort-btn" data-sort="new" type="button">New</button>
+      </div>
+      <ol class="idea-list" id="idea-all"></ol>
+    </div>
+  </div>
+</div>
+
+<section class="support" id="youtube">
+  <div class="section-head">
+    <span class="section-index">04</span>
     <h2 class="section-title">YouTube</h2>
   </div>
   <div class="igloo-hero">
@@ -382,6 +471,90 @@
   // a link like yoursite/#fighter-jet opens that creation straight away
   const start = location.hash.slice(1);
   if (start && list.some(c => c.id === start)) openCreation(start, true);
+</script>
+
+<script>
+(() => {
+  const API = 'https://igloo-ideas.netlify.app/api/ideas';
+  const TOP = 5;
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.4C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.6l1.5 2 1.5-2c.9-1.4 2.3-2.6 4.5-2.6 3.7 0 5.6 3.9 4 7.1C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const params = new URLSearchParams(location.search);
+  if (params.get('admin')) { localStorage.setItem('ideasAdmin', params.get('admin')); history.replaceState(null, '', location.pathname + location.hash); }
+  const adminKey = localStorage.getItem('ideasAdmin');
+  let ideas = [], sort = 'top', query = '', loaded = false;
+  const $ = id => document.getElementById(id);
+  const top = $('idea-top'), all = $('idea-all'), msg = $('idea-msg'), text = $('idea-text'), modal = $('ideas-modal');
+
+  const byTop = (a, b) => b.likes - a.likes || b.at - a.at;
+  const byNew = (a, b) => b.at - a.at;
+
+  function row(idea, rank) {
+    const li = document.createElement('li'); li.className = 'idea'; li.dataset.id = idea.id;
+    if (rank) { const r = document.createElement('span'); r.className = 'idea-rank'; r.textContent = String(rank).padStart(2, '0'); li.append(r); }
+    const t = document.createElement('span'); t.className = 'idea-text'; t.textContent = idea.text; li.append(t);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'like-btn' + (idea.liked ? ' on' : '');
+    b.setAttribute('aria-pressed', idea.liked); b.setAttribute('aria-label', (idea.liked ? 'Unlike' : 'Like') + ' this idea');
+    b.innerHTML = HEART; const n = document.createElement('span'); n.textContent = idea.likes; b.append(n);
+    b.addEventListener('click', () => like(idea)); li.append(b);
+    if (adminKey) { const d = document.createElement('button'); d.type = 'button'; d.className = 'idea-del'; d.textContent = '\u00d7'; d.setAttribute('aria-label', 'Delete this idea'); d.addEventListener('click', () => remove(idea)); li.append(d); }
+    return li;
+  }
+  function empty(el, t) { el.replaceChildren(); const li = document.createElement('li'); li.className = 'idea-empty'; li.textContent = t; el.append(li); }
+  function render() {
+    const best = [...ideas].sort(byTop).slice(0, TOP);
+    if (!loaded) return;
+    if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
+    $('idea-browse').textContent = 'Browse all ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
+    $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
+    const q = query.trim().toLowerCase();
+    const list = ideas.filter(i => !q || i.text.toLowerCase().includes(q)).sort(sort === 'top' ? byTop : byNew);
+    if (list.length) all.replaceChildren(...list.map((i, n) => row(i, sort === 'top' && !q ? n + 1 : 0))); else empty(all, q ? 'No ideas match that.' : 'No ideas yet.');
+  }
+  async function load() {
+    try { const r = await fetch(API); const d = await r.json(); ideas = d.ideas || []; loaded = true; render(); }
+    catch { if (!loaded) empty(top, 'Ideas couldn\u2019t load right now. Try again in a bit.'); }
+  }
+  async function like(idea) {
+    idea.liked = !idea.liked; idea.likes += idea.liked ? 1 : -1; render();
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'like', id: idea.id, like: idea.liked }) }); if (!r.ok) throw 0; }
+    catch { idea.liked = !idea.liked; idea.likes += idea.liked ? 1 : -1; render(); }
+  }
+  async function remove(idea) {
+    if (!confirm('Delete this idea?\n\n' + idea.text)) return;
+    const r = await fetch(API + '?id=' + encodeURIComponent(idea.id), { method: 'DELETE', headers: { 'x-admin-key': adminKey } });
+    if (r.ok) { ideas = ideas.filter(i => i !== idea); render(); } else alert('Could not delete it.');
+  }
+  function flash(id) {
+    for (const el of document.querySelectorAll('.idea[data-id="' + CSS.escape(id) + '"]')) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2400); }
+  }
+  function say(t, kind) { msg.textContent = t; msg.className = 'idea-msg' + (kind ? ' ' + kind : ''); }
+  text.addEventListener('input', () => { const n = text.value.length; $('idea-count').textContent = n + ' / 140'; $('idea-count').classList.toggle('full', n >= 140); if (msg.textContent) say(''); });
+  $('idea-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = text.value.trim(); if (!t) { say('Type your idea first.', 'bad'); return; }
+    $('idea-send').disabled = true; say('Adding your idea\u2026');
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: t }) });
+      const d = await r.json();
+      if (r.ok) { text.value = ''; text.dispatchEvent(new Event('input')); say('Thanks! Your idea was added.', 'good'); await load(); flash(d.id); }
+      else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(byTop).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
+    } catch { say('Ideas couldn\u2019t be sent right now. Try again in a bit.', 'bad'); }
+    $('idea-send').disabled = false;
+  });
+  function openAll(q) {
+    if (typeof q === 'string') { query = q; $('ideas-search').value = q; }
+    render(); modal.classList.add('open'); modal.scrollTop = 0; document.body.classList.add('locked');
+  }
+  function closeAll() { modal.classList.remove('open'); if (!document.getElementById('modal').classList.contains('open')) document.body.classList.remove('locked'); }
+  $('idea-browse').addEventListener('click', () => openAll(''));
+  $('ideas-close').addEventListener('click', closeAll);
+  modal.addEventListener('click', e => { if (e.target === modal) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeAll(); });
+  $('ideas-search').addEventListener('input', e => { query = e.target.value; render(); });
+  for (const b of document.querySelectorAll('.sort-btn')) b.addEventListener('click', () => { sort = b.dataset.sort; for (const x of document.querySelectorAll('.sort-btn')) x.classList.toggle('on', x === b); render(); });
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 60000);
+})();
 </script>
 </body>
 </html>
