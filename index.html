@@ -285,7 +285,7 @@
     </div>
     <div>
       <div class="ideas-tools"><input id="idea-find" type="search" placeholder="Search command ideas" aria-label="Search command ideas"></div>
-      <span class="label" id="idea-top-label">Top command ideas</span>
+      <span class="label" id="idea-top-label">Newest command ideas</span>
       <ol class="idea-list" id="idea-top"><li class="idea-empty">Loading ideas&hellip;</li></ol>
       <button class="browse-btn" id="idea-browse" type="button">Browse all command ideas</button>
     </div>
@@ -299,8 +299,8 @@
       <h2 class="modal-title" id="ideas-m-title">All command ideas</h2>
       <div class="ideas-tools">
         <input id="ideas-search" type="search" placeholder="Search ideas" aria-label="Search ideas">
-        <button class="sort-btn on" data-sort="top" type="button">Top</button>
-        <button class="sort-btn" data-sort="new" type="button">New</button>
+        <button class="sort-btn on" data-sort="new" type="button">New</button>
+        <button class="sort-btn" data-sort="top" type="button">Top</button>
       </div>
       <ol class="idea-list" id="idea-all"></ol>
     </div>
@@ -486,7 +486,7 @@
   let voter = localStorage.getItem('ideasVoter');
   if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)); localStorage.setItem('ideasVoter', voter); }
   const VH = { 'x-voter': voter };
-  let ideas = [], sort = 'top', query = '', find = '', loaded = false;
+  let ideas = [], sort = 'new', query = '', find = '', loaded = false;
   const $ = id => document.getElementById(id);
   const top = $('idea-top'), all = $('idea-all'), msg = $('idea-msg'), text = $('idea-text'), modal = $('ideas-modal');
 
@@ -508,13 +508,13 @@
     if (!loaded) return;
     const f = find.trim().toLowerCase();
     if (f) {
-      const hits = ideas.filter(i => i.text.toLowerCase().includes(f)).sort(byTop);
+      const hits = ideas.filter(i => i.text.toLowerCase().includes(f)).sort(byNew);
       $('idea-top-label').textContent = hits.length + (hits.length === 1 ? ' idea' : ' ideas') + ' found';
       if (hits.length) top.replaceChildren(...hits.map(i => row(i, 0))); else empty(top, 'No ideas match that. Add it!');
       $('idea-browse').style.display = 'none';
     } else {
-      const best = [...ideas].sort(byTop).slice(0, TOP);
-      $('idea-top-label').textContent = 'Top command ideas';
+      const best = [...ideas].sort(byNew).slice(0, TOP);
+      $('idea-top-label').textContent = 'Newest command ideas';
       if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
       $('idea-browse').textContent = 'Browse all command ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
       $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
@@ -550,7 +550,7 @@
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', ...VH }, body: JSON.stringify({ text: t }) });
       const d = await r.json();
       if (r.ok) { text.value = ''; text.dispatchEvent(new Event('input')); say('Thanks! Your idea was added.', 'good'); await load(); flash(d.id); }
-      else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(byTop).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
+      else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(byNew).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
     } catch { say('Ideas couldn\u2019t be sent right now. Try again in a bit.', 'bad'); }
     $('idea-send').disabled = false;
   });
