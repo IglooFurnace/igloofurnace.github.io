@@ -495,7 +495,6 @@
 
   function row(idea, rank) {
     const li = document.createElement('li'); li.className = 'idea'; li.dataset.id = idea.id;
-    if (rank) { const r = document.createElement('span'); r.className = 'idea-rank'; r.textContent = String(rank).padStart(2, '0'); li.append(r); }
     const t = document.createElement('span'); t.className = 'idea-text'; t.textContent = idea.text; li.append(t);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'like-btn' + (idea.liked ? ' on' : '');
     b.setAttribute('aria-pressed', idea.liked); b.setAttribute('aria-label', (idea.liked ? 'Unlike' : 'Like') + ' this idea');
