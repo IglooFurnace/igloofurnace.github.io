@@ -262,13 +262,14 @@
   <div class="section-head">
     <span class="section-index">03</span>
     <div>
-      <h2 class="section-title">Video Ideas</h2>
-      <p class="section-sub">Got an idea for a video? Add it here and like the ideas you want to see most. The best ones are at the top.</p>
+      <h2 class="section-title">Command Ideas</h2>
+      <p class="section-sub">Got an idea for a one command creation? Add it here and like the ideas you want to see most. The best ones are at the top.</p>
     </div>
   </div>
   <div class="ideas-wrap">
     <div class="ideas-rules">
       <ul>
+        <li><strong>Command ideas only.</strong> Ideas for one command creations, not other kinds of videos.</li>
         <li><strong>Don&rsquo;t repeat or copy ideas.</strong> If someone already said it, like theirs instead.</li>
         <li><strong>One idea at a time,</strong> short and clear.</li>
         <li><strong>Keep it friendly.</strong> No bad words, no mean stuff and no links.</li>
@@ -283,10 +284,10 @@
       </form>
     </div>
     <div>
-      <div class="ideas-tools"><input id="idea-find" type="search" placeholder="Search ideas" aria-label="Search ideas"></div>
-      <span class="label" id="idea-top-label">Top ideas</span>
+      <div class="ideas-tools"><input id="idea-find" type="search" placeholder="Search command ideas" aria-label="Search command ideas"></div>
+      <span class="label" id="idea-top-label">Top command ideas</span>
       <ol class="idea-list" id="idea-top"><li class="idea-empty">Loading ideas&hellip;</li></ol>
-      <button class="browse-btn" id="idea-browse" type="button">Browse all ideas</button>
+      <button class="browse-btn" id="idea-browse" type="button">Browse all command ideas</button>
     </div>
   </div>
 </section>
@@ -295,7 +296,7 @@
   <div class="modal-box">
     <button class="modal-close" id="ideas-close" aria-label="Close">&times;</button>
     <div class="modal-body">
-      <h2 class="modal-title" id="ideas-m-title">All video ideas</h2>
+      <h2 class="modal-title" id="ideas-m-title">All command ideas</h2>
       <div class="ideas-tools">
         <input id="ideas-search" type="search" placeholder="Search ideas" aria-label="Search ideas">
         <button class="sort-btn on" data-sort="top" type="button">Top</button>
@@ -514,9 +515,9 @@
       $('idea-browse').style.display = 'none';
     } else {
       const best = [...ideas].sort(byTop).slice(0, TOP);
-      $('idea-top-label').textContent = 'Top ideas';
+      $('idea-top-label').textContent = 'Top command ideas';
       if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
-      $('idea-browse').textContent = 'Browse all ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
+      $('idea-browse').textContent = 'Browse all command ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
       $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
     }
     const q = query.trim().toLowerCase();
