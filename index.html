@@ -124,6 +124,13 @@
   .modal.open{ display:flex; animation:fade .25s ease; }
   @keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
   .modal-box{ position:relative; width:min(880px,100%); background:var(--black-2); border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,0.6); animation:rise .3s cubic-bezier(.2,.8,.2,1); }
+  .scroll-hint{ position:fixed; left:50%; bottom:22px; z-index:210; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:10px 18px 8px; background:rgba(10,10,10,0.96); border:1px solid var(--line); color:var(--white); cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    opacity:0; pointer-events:none; transition:opacity .3s ease; }
+  .scroll-hint.show{ opacity:1; pointer-events:auto; }
+  .scroll-hint svg{ width:22px; height:22px; color:var(--red); animation:hintbob 1.2s ease-in-out infinite; }
+  @keyframes hintbob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
   @keyframes rise{ from{ transform:translateY(18px); } to{ transform:none; } }
   .modal-img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   .modal-close{ position:absolute; top:12px; right:12px; width:42px; height:42px; display:flex; align-items:center; justify-content:center;
@@ -236,6 +243,7 @@
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <button class="scroll-hint" id="m-hint" type="button" aria-label="Scroll down" tabindex="-1">Scroll down<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 9l7 7 7-7"/></svg></button>
   <div class="modal-box">
     <button class="modal-close" id="m-close" aria-label="Close">&times;</button>
     <img class="modal-img" id="m-img" alt="">
@@ -345,11 +353,23 @@
     vWrap.style.display = c.video ? '' : 'none';
     document.getElementById('m-video').href = c.video || '#';
     modal.classList.add('open'); modal.scrollTop = 0;
+    hintDone = false; checkHint();
     document.body.classList.add('locked');
     if (!fromHash) history.replaceState(null, '', '#' + c.id);
     document.getElementById('m-close').focus({ preventScroll: true });
   }
+  const hint = document.getElementById('m-hint');
+  let hintDone = false;
+  function checkHint() {
+    const more = modal.scrollHeight - modal.clientHeight - modal.scrollTop > 40;
+    hint.classList.toggle('show', !hintDone && more && modal.classList.contains('open'));
+  }
+  modal.addEventListener('scroll', () => { if (modal.scrollTop > 20) hintDone = true; checkHint(); });
+  document.getElementById('m-img').addEventListener('load', checkHint);
+  window.addEventListener('resize', checkHint);
+  hint.addEventListener('click', () => modal.scrollBy({ top: modal.clientHeight * 0.7, behavior: 'smooth' }));
   function closeModal() {
+    hint.classList.remove('show');
     modal.classList.remove('open'); document.body.classList.remove('locked');
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
