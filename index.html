@@ -481,6 +481,9 @@
   const params = new URLSearchParams(location.search);
   if (params.get('admin')) { localStorage.setItem('ideasAdmin', params.get('admin')); history.replaceState(null, '', location.pathname + location.hash); }
   const adminKey = localStorage.getItem('ideasAdmin');
+  let voter = localStorage.getItem('ideasVoter');
+  if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)); localStorage.setItem('ideasVoter', voter); }
+  const VH = { 'x-voter': voter };
   let ideas = [], sort = 'top', query = '', loaded = false;
   const $ = id => document.getElementById(id);
   const top = $('idea-top'), all = $('idea-all'), msg = $('idea-msg'), text = $('idea-text'), modal = $('ideas-modal');
@@ -511,12 +514,12 @@
     if (list.length) all.replaceChildren(...list.map((i, n) => row(i, sort === 'top' && !q ? n + 1 : 0))); else empty(all, q ? 'No ideas match that.' : 'No ideas yet.');
   }
   async function load() {
-    try { const r = await fetch(API); const d = await r.json(); ideas = d.ideas || []; loaded = true; render(); }
+    try { const r = await fetch(API, { headers: VH }); const d = await r.json(); ideas = d.ideas || []; loaded = true; render(); }
     catch { if (!loaded) empty(top, 'Ideas couldn\u2019t load right now. Try again in a bit.'); }
   }
   async function like(idea) {
     idea.liked = !idea.liked; idea.likes += idea.liked ? 1 : -1; render();
-    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'like', id: idea.id, like: idea.liked }) }); if (!r.ok) throw 0; }
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', ...VH }, body: JSON.stringify({ action: 'like', id: idea.id, like: idea.liked }) }); if (!r.ok) throw 0; }
     catch { idea.liked = !idea.liked; idea.likes += idea.liked ? 1 : -1; render(); }
   }
   async function remove(idea) {
@@ -534,7 +537,7 @@
     const t = text.value.trim(); if (!t) { say('Type your idea first.', 'bad'); return; }
     $('idea-send').disabled = true; say('Adding your idea\u2026');
     try {
-      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: t }) });
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', ...VH }, body: JSON.stringify({ text: t }) });
       const d = await r.json();
       if (r.ok) { text.value = ''; text.dispatchEvent(new Event('input')); say('Thanks! Your idea was added.', 'good'); await load(); flash(d.id); }
       else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(byTop).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
