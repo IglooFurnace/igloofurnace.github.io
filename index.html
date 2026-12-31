@@ -269,7 +269,7 @@
   <div class="ideas-wrap">
     <div class="ideas-rules">
       <ul>
-        <li><strong>Don&rsquo;t repeat or copy ideas.</strong> Look through the list first. If someone already said it, like theirs instead.</li>
+        <li><strong>Don&rsquo;t repeat or copy ideas.</strong> If someone already said it, like theirs instead.</li>
         <li><strong>One idea at a time,</strong> short and clear.</li>
         <li><strong>Keep it friendly.</strong> No bad words, no mean stuff and no links.</li>
         <li><strong>Don&rsquo;t share personal info</strong> like your name, age, school or where you live.</li>
@@ -283,7 +283,8 @@
       </form>
     </div>
     <div>
-      <span class="label">Top ideas</span>
+      <div class="ideas-tools"><input id="idea-find" type="search" placeholder="Search ideas" aria-label="Search ideas"></div>
+      <span class="label" id="idea-top-label">Top ideas</span>
       <ol class="idea-list" id="idea-top"><li class="idea-empty">Loading ideas&hellip;</li></ol>
       <button class="browse-btn" id="idea-browse" type="button">Browse all ideas</button>
     </div>
@@ -484,7 +485,7 @@
   let voter = localStorage.getItem('ideasVoter');
   if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)); localStorage.setItem('ideasVoter', voter); }
   const VH = { 'x-voter': voter };
-  let ideas = [], sort = 'top', query = '', loaded = false;
+  let ideas = [], sort = 'top', query = '', find = '', loaded = false;
   const $ = id => document.getElementById(id);
   const top = $('idea-top'), all = $('idea-all'), msg = $('idea-msg'), text = $('idea-text'), modal = $('ideas-modal');
 
@@ -504,11 +505,20 @@
   }
   function empty(el, t) { el.replaceChildren(); const li = document.createElement('li'); li.className = 'idea-empty'; li.textContent = t; el.append(li); }
   function render() {
-    const best = [...ideas].sort(byTop).slice(0, TOP);
     if (!loaded) return;
-    if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
-    $('idea-browse').textContent = 'Browse all ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
-    $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
+    const f = find.trim().toLowerCase();
+    if (f) {
+      const hits = ideas.filter(i => i.text.toLowerCase().includes(f)).sort(byTop);
+      $('idea-top-label').textContent = hits.length + (hits.length === 1 ? ' idea' : ' ideas') + ' found';
+      if (hits.length) top.replaceChildren(...hits.map(i => row(i, 0))); else empty(top, 'No ideas match that. Add it!');
+      $('idea-browse').style.display = 'none';
+    } else {
+      const best = [...ideas].sort(byTop).slice(0, TOP);
+      $('idea-top-label').textContent = 'Top ideas';
+      if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
+      $('idea-browse').textContent = 'Browse all ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
+      $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
+    }
     const q = query.trim().toLowerCase();
     const list = ideas.filter(i => !q || i.text.toLowerCase().includes(q)).sort(sort === 'top' ? byTop : byNew);
     if (list.length) all.replaceChildren(...list.map((i, n) => row(i, sort === 'top' && !q ? n + 1 : 0))); else empty(all, q ? 'No ideas match that.' : 'No ideas yet.');
@@ -554,6 +564,7 @@
   modal.addEventListener('click', e => { if (e.target === modal) closeAll(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeAll(); });
   $('ideas-search').addEventListener('input', e => { query = e.target.value; render(); });
+  $('idea-find').addEventListener('input', e => { find = e.target.value; render(); });
   for (const b of document.querySelectorAll('.sort-btn')) b.addEventListener('click', () => { sort = b.dataset.sort; for (const x of document.querySelectorAll('.sort-btn')) x.classList.toggle('on', x === b); render(); });
   load();
   setInterval(() => { if (!document.hidden) load(); }, 60000);
