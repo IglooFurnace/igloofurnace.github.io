@@ -64,6 +64,7 @@
   .ideas-tools{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
   .ideas-tools input{ flex:1; min-width:180px; padding:11px 14px; background:var(--black); color:var(--white); border:1px solid var(--line); font:500 15px 'Inter',sans-serif; outline:none; }
   .ideas-tools input:focus{ border-color:var(--red); }
+  .sort-row{ display:flex; gap:10px; margin:-6px 0 18px; }
   .sort-btn{ padding:10px 16px; border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--grey); }
   .sort-btn.on{ background:var(--red); border-color:var(--red); color:var(--white); }
   @media(max-width:900px){ .ideas-wrap{ grid-template-columns:1fr; } }
@@ -285,6 +286,8 @@
     </div>
     <div>
       <div class="ideas-tools"><input id="idea-find" type="search" placeholder="Search command ideas" aria-label="Search command ideas"></div>
+      <div class="sort-row"><button class="sort-btn on" data-sort="new" type="button">Most recent</button>
+        <button class="sort-btn" data-sort="top" type="button">Most liked</button></div>
       <span class="label" id="idea-top-label">Newest command ideas</span>
       <ol class="idea-list" id="idea-top"><li class="idea-empty">Loading ideas&hellip;</li></ol>
       <button class="browse-btn" id="idea-browse" type="button">Browse all command ideas</button>
@@ -299,9 +302,9 @@
       <h2 class="modal-title" id="ideas-m-title">All command ideas</h2>
       <div class="ideas-tools">
         <input id="ideas-search" type="search" placeholder="Search ideas" aria-label="Search ideas">
-        <button class="sort-btn on" data-sort="new" type="button">New</button>
-        <button class="sort-btn" data-sort="top" type="button">Top</button>
       </div>
+      <div class="sort-row"><button class="sort-btn on" data-sort="new" type="button">Most recent</button>
+        <button class="sort-btn" data-sort="top" type="button">Most liked</button></div>
       <ol class="idea-list" id="idea-all"></ol>
     </div>
   </div>
@@ -508,13 +511,13 @@
     if (!loaded) return;
     const f = find.trim().toLowerCase();
     if (f) {
-      const hits = ideas.filter(i => i.text.toLowerCase().includes(f)).sort(byNew);
+      const hits = ideas.filter(i => i.text.toLowerCase().includes(f)).sort(sort === 'top' ? byTop : byNew);
       $('idea-top-label').textContent = hits.length + (hits.length === 1 ? ' idea' : ' ideas') + ' found';
       if (hits.length) top.replaceChildren(...hits.map(i => row(i, 0))); else empty(top, 'No ideas match that. Add it!');
       $('idea-browse').style.display = 'none';
     } else {
-      const best = [...ideas].sort(byNew).slice(0, TOP);
-      $('idea-top-label').textContent = 'Newest command ideas';
+      const best = [...ideas].sort(sort === 'top' ? byTop : byNew).slice(0, TOP);
+      $('idea-top-label').textContent = sort === 'top' ? 'Most liked command ideas' : 'Newest command ideas';
       if (best.length) top.replaceChildren(...best.map((i, n) => row(i, n + 1))); else empty(top, 'No ideas yet. Be the first!');
       $('idea-browse').textContent = 'Browse all command ideas' + (ideas.length ? ' (' + ideas.length + ')' : '');
       $('idea-browse').style.display = ideas.length > TOP ? '' : 'none';
@@ -550,7 +553,7 @@
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', ...VH }, body: JSON.stringify({ text: t }) });
       const d = await r.json();
       if (r.ok) { text.value = ''; text.dispatchEvent(new Event('input')); say('Thanks! Your idea was added.', 'good'); await load(); flash(d.id); }
-      else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(byNew).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
+      else { say(d.error || 'Something went wrong.', 'bad'); if (d.dupe) { const i = ideas.find(x => x.id === d.dupe); if (i && [...ideas].sort(sort === 'top' ? byTop : byNew).indexOf(i) >= TOP) openAll(i.text); flash(d.dupe); } }
     } catch { say('Ideas couldn\u2019t be sent right now. Try again in a bit.', 'bad'); }
     $('idea-send').disabled = false;
   });
@@ -565,7 +568,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeAll(); });
   $('ideas-search').addEventListener('input', e => { query = e.target.value; render(); });
   $('idea-find').addEventListener('input', e => { find = e.target.value; render(); });
-  for (const b of document.querySelectorAll('.sort-btn')) b.addEventListener('click', () => { sort = b.dataset.sort; for (const x of document.querySelectorAll('.sort-btn')) x.classList.toggle('on', x === b); render(); });
+  for (const b of document.querySelectorAll('.sort-btn')) b.addEventListener('click', () => { sort = b.dataset.sort; for (const x of document.querySelectorAll('.sort-btn')) { x.classList.toggle('on', x.dataset.sort === sort); x.setAttribute('aria-pressed', x.dataset.sort === sort); } render(); });
   load();
   setInterval(() => { if (!document.hidden) load(); }, 60000);
 })();
